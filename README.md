@@ -32,6 +32,8 @@ Install the following packages in R:
 - `tidyr`
 - `ggplot2`
 - `janitor`
+- `naniar`
+- `skimr`
 1. `scripts/0_project_setup.ipynb` creates the project folder and subfolders in
 Google Drive.
 2. `scripts/1_data_cleaning.ipynb` reads both raw files, reshapes and summarizes, and
@@ -41,6 +43,9 @@ writes `clean_data/catch_length_filtered.csv` and `clean_data/catch_length_summa
 3. **Filtered data to only include fish of interest** with `filter()`. The Catch, Maturity, and Catch at Length data had every fish species observed in the Gulf during each trawl from 2000. Since this project is only interested in the Atlantic Herring, White Hake, and American Sand Lance, I filtered out everything but the 3 species.
 4. **Summarized Catch at Length data** by average length, average frequency, and total frequency per species to ensure there was data for each species.
 5. **Removed Columns in Catch data** that contained only NA. Within the Catch data, `male_wt_kg` and `female_wt_kg` only contained NA, so these columns were removed using `subset()` and `select()`.
+6. **Joined `tow_data_cleaned`, `catch_filtered_clean`, and `catch_length_filtered`** using `left_join()` and selecting on tow data keys. The `catch_filtered` data had 8 observations that were split into two rows, so this data was combined using `group_by()`, `arrange()`, and `fill()` so the datasets could be joined without error of duplicate key values.
+7. **Investigated `joined_tow_catch` data** using the `skimr()` package and removed columns that were not needed and had a high missing rate.
+8. **Summarized Fish Species Data** by creating a summary table using `summarise()` to compare mean and standard deviation of the fish variables length, frequency, number caught, and weight.
 ## Status and next steps
 - [x] Set up the project folder and GitHub repository
 - [x] Clean and combine the raw data <- in this stage currently.
