@@ -37,8 +37,9 @@ Install the following packages in R:
 - `skimr`
 1. `scripts/0_project_setup.ipynb` creates the project folder and subfolders in
 Google Drive.
-2. `scripts/1_data_cleaning.ipynb` reads both raw files, reshapes and summarizes, and
-writes `clean_data/catch_length_filtered.csv` and `clean_data/catch_length_summary.csv`.
+2. `scripts/1_data_cleaning.ipynb` reads all four raw files, reshapes and summarizes, and
+joins the data into one file `clean_data/joined_tow_catch.csv` in Google Drive.
+3. `scripts/2_exploratory_data_analysis` creates plots to explore the cleaned and joined trawl data to begin to determine relationships between trawl variables.
 ## Data cleaning steps (`1_data_clean.ipynb`)
 1. **Snake Case and Data Type Standardization** using `clean_names()` in the `janitor` package to implement snake case across all 4 datasets and `substr()` to format all dates in YYYY-MM-DD format.
 3. **Filtered data to only include fish of interest** with `filter()`. The Catch, Maturity, and Catch at Length data had every fish species observed in the Gulf during each trawl from 2000. Since this project is only interested in the Atlantic Herring, White Hake, and American Sand Lance, I filtered out everything but the 3 species.
@@ -49,7 +50,7 @@ writes `clean_data/catch_length_filtered.csv` and `clean_data/catch_length_summa
 8. **Summarized Fish Species Data** by creating a summary table using `summarise()` to compare mean and standard deviation of the fish variables length, frequency, number caught, and weight.
 ## Exploratory Data Analysis (`2_exploratory_data_analysis.ipynb`)
 1. **Created Scatter Plots** for all three fish species number caught vs weight demonstrating positive relationships between the two variables for each species.
-2. **Plotted Bar Graphs*** of number of fish caught per year for each species.
+2. **Plotted Bar Graphs** of number of fish caught per year for each species.
 3. **Created Histograms** of the length of each species.
 ## Status and next steps
 - [x] Set up the project folder and GitHub repository
