@@ -22,7 +22,8 @@ stream_temp_project/
 ├── README.md ← you are here
 └── scripts/ ← notebooks, numbered in the order they run
   ├── 0_project_setup.ipynb
-  └── 1_data_cleaning.ipynb
+  ├── 1_data_cleaning.ipynb
+  └── 2_exploratory_data_analysis.ipynb
 ```
 ## How to run the code
 ### All scripts are Google Colab notebooks written in R. Run them in number order:
@@ -46,8 +47,12 @@ writes `clean_data/catch_length_filtered.csv` and `clean_data/catch_length_summa
 6. **Joined `tow_data_cleaned`, `catch_filtered_clean`, and `catch_length_filtered`** using `left_join()` and selecting on tow data keys. The `catch_filtered` data had 8 observations that were split into two rows, so this data was combined using `group_by()`, `arrange()`, and `fill()` so the datasets could be joined without error of duplicate key values.
 7. **Investigated `joined_tow_catch` data** using the `skimr()` package and removed columns that were not needed and had a high missing rate.
 8. **Summarized Fish Species Data** by creating a summary table using `summarise()` to compare mean and standard deviation of the fish variables length, frequency, number caught, and weight.
+## Exploratory Data Analysis (`2_exploratory_data_analysis.ipynb`)
+1. **Created Scatter Plots** for all three fish species number caught vs weight demonstrating positive relationships between the two variables for each species.
+2. **Plotted Bar Graphs*** of number of fish caught per year for each species.
+3. **Created Histograms** of the length of each species.
 ## Status and next steps
 - [x] Set up the project folder and GitHub repository
 - [x] Clean and combine the raw data <- in this stage currently.
-- [ ] Exploratory plots: temperature by year, fish length size by year, bird sitings by year, mapping the data.
+- [x] Exploratory plots: temperature by year, fish length size by year, bird sitings by year, mapping the data. <- Currently in this step
 - [ ] Compare temperature, fish, and bird trends.
